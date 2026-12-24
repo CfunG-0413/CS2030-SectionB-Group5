@@ -100,16 +100,17 @@ python -m tests.verify_restore
 
 ---
 
-## 4. Team Member Contributions & Test Mapping
+## 4. Proposed team assignments and test evidence
 
-**GitHub repository**  https://github.com/CfunG-0413/CS2030-SectionB-Group5
+[GitHub repository](https://github.com/CfunG-0413/CS2030-SectionB-Group5)
 
-| Member Name | Database Contribution | Verification Test Evidence |
+| Member | Assigned database work | Verification files |
 | :--- | :--- | :--- |
-| Member 1 (Name) | BCNF schema design, ERD, constraints, partial unique index & audit trigger (`sql/01_schema.sql`) | `tests/test_workflow_concurrency.py` |
-| Member 2 (Name) | Repeatable CSV importer, SHA-256 provenance, NULL handling & MV refresh (`src/import_data.py`) | `tests/test_import.py` |
-| Member 3 (Name) | Four SQL reports, relational algebra & Section B Group 5 rule (`sql/queries/`, `src/reports.py`) | `tests/test_group5_rule.py` |
-| Member 4 (Name) | RBAC roles, `EXPLAIN ANALYZE` indexing & `pg_dump`/`pg_restore` scripts (`sql/02_roles.sql`, `sql/03_indexes.sql`) | `tests/test_roles.py`, `tests/run_explain_compare.py`, `tests/verify_restore.py` |
+| Sifan Girma | CSV validation, repeat imports and monthly summary refresh | `tests/test_import.py` |
+| Ofijan Mulugeta | Schema, keys, ER diagram and one-open-case constraint | `tests/test_workflow_concurrency.py` (duplicate filing) |
+| Yoseph Adugna | Four reports and the Group 5 sugar rule | `tests/test_group5_rule.py` |
+| Minase Kasu | Case resolution, locking, rollback and audit trigger | `tests/test_workflow_concurrency.py` (resolution race and rollback) |
+| Samuel Teshome | Role permissions, query plans and backup recovery | `tests/test_roles.py`, `tests/run_explain_compare.py`, `tests/verify_restore.py` |
 
 ---
 
