@@ -1,0 +1,134 @@
+=== PLAN BEFORE INDEX ===
+WindowAgg  (cost=1139.92..1140.02 rows=1 width=394) (actual time=11.336..11.348 rows=11.00 loops=1)
+  Window: w1 AS ()
+  Storage: Memory  Maximum Storage: 18kB
+  Buffers: shared hit=6030
+  ->  Subquery Scan on with_prev  (cost=1139.92..1139.96 rows=1 width=354) (actual time=11.268..11.317 rows=11.00 loops=1)
+        Buffers: shared hit=6030
+        ->  WindowAgg  (cost=1139.92..1139.95 rows=1 width=354) (actual time=11.267..11.312 rows=11.00 loops=1)
+              Window: w1 AS (ORDER BY o1.obs_month)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=6030
+              ->  Sort  (cost=1139.92..1139.92 rows=1 width=222) (actual time=11.224..11.228 rows=11.00 loops=1)
+                    Sort Key: o1.obs_month
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=6030
+                    ->  Nested Loop Left Join  (cost=28.15..1139.91 rows=1 width=222) (actual time=1.456..11.182 rows=11.00 loops=1)
+                          Buffers: shared hit=6030
+                          ->  Nested Loop Left Join  (cost=14.64..1126.37 rows=1 width=158) (actual time=1.444..11.083 rows=11.00 loops=1)
+                                Buffers: shared hit=6019
+                                ->  Nested Loop  (cost=1.13..1112.84 rows=1 width=94) (actual time=1.410..10.753 rows=11.00 loops=1)
+                                      Buffers: shared hit=6008
+                                      ->  Nested Loop  (cost=0.98..1104.66 rows=1 width=66) (actual time=1.403..10.612 rows=11.00 loops=1)
+                                            Buffers: shared hit=5996
+                                            ->  Nested Loop  (cost=0.83..1096.49 rows=1 width=38) (actual time=1.371..10.525 rows=11.00 loops=1)
+                                                  Buffers: shared hit=5984
+                                                  ->  Index Scan using price_observations_obs_date_market_id_series_id_priceflag_i_key on price_observations o1  (cost=0.42..550.31 rows=1 width=33) (actual time=0.651..0.813 rows=11.00 loops=1)
+                                                        Index Cond: ((market_id = '9129'::smallint) AND (series_id = '16'::smallint) AND (priceflag = ANY ('{actual}'::text[])) AND (is_test = false))
+                                                        Filter: ((obs_month >= (date_trunc('month'::text, ('2025-01-01'::date)::timestamp with time zone))::date) AND (obs_month <= (date_trunc('month'::text, ('2025-12-01'::date)::timestamp with time zone))::date))
+                                                        Rows Removed by Filter: 15
+                                                        Index Searches: 90
+                                                        Buffers: shared hit=374
+                                                  ->  Index Scan using price_observations_obs_date_market_id_series_id_priceflag_i_key on price_observations o2  (cost=0.42..546.17 rows=1 width=33) (actual time=0.795..0.879 rows=1.00 loops=11)
+                                                        Index Cond: ((market_id = '3669'::smallint) AND (series_id = '16'::smallint) AND (priceflag = o1.priceflag) AND (is_test = o1.is_test))
+                                                        Filter: (o1.obs_month = obs_month)
+                                                        Rows Removed by Filter: 35
+                                                        Index Searches: 1452
+                                                        Buffers: shared hit=5610
+                                            ->  Index Scan using markets_pkey on markets m1  (cost=0.15..8.17 rows=1 width=36) (actual time=0.005..0.006 rows=1.00 loops=11)
+                                                  Index Cond: (market_id = '9129'::smallint)
+                                                  Index Searches: 11
+                                                  Buffers: shared hit=12
+                                      ->  Index Scan using markets_pkey on markets m2  (cost=0.15..8.17 rows=1 width=36) (actual time=0.002..0.011 rows=1.00 loops=11)
+                                            Index Cond: (market_id = '3669'::smallint)
+                                            Index Searches: 11
+                                            Buffers: shared hit=12
+                                ->  Limit  (cost=13.51..13.52 rows=1 width=80) (actual time=0.028..0.028 rows=0.18 loops=11)
+                                      Buffers: shared hit=11
+                                      ->  Sort  (cost=13.51..13.52 rows=1 width=80) (actual time=0.024..0.024 rows=0.18 loops=11)
+                                            Sort Key: r.opened_at DESC, r.case_id DESC
+                                            Sort Method: quicksort  Memory: 25kB
+                                            Buffers: shared hit=11
+                                            ->  Seq Scan on review_cases r  (cost=0.00..13.50 rows=1 width=80) (actual time=0.006..0.006 rows=0.18 loops=11)
+                                                  Filter: (observation_id = o1.observation_id)
+                                                  Rows Removed by Filter: 2
+                                                  Buffers: shared hit=11
+                          ->  Limit  (cost=13.51..13.52 rows=1 width=80) (actual time=0.007..0.007 rows=0.00 loops=11)
+                                Buffers: shared hit=11
+                                ->  Sort  (cost=13.51..13.52 rows=1 width=80) (actual time=0.006..0.006 rows=0.00 loops=11)
+                                      Sort Key: r_1.opened_at DESC, r_1.case_id DESC
+                                      Sort Method: quicksort  Memory: 25kB
+                                      Buffers: shared hit=11
+                                      ->  Seq Scan on review_cases r_1  (cost=0.00..13.50 rows=1 width=80) (actual time=0.002..0.002 rows=0.00 loops=11)
+                                            Filter: (observation_id = o2.observation_id)
+                                            Rows Removed by Filter: 2
+                                            Buffers: shared hit=11
+Planning Time: 1.074 ms
+Execution Time: 11.527 ms
+
+=== PLAN AFTER INDEX ===
+WindowAgg  (cost=647.88..647.98 rows=1 width=394) (actual time=2.034..2.053 rows=11.00 loops=1)
+  Window: w1 AS ()
+  Storage: Memory  Maximum Storage: 18kB
+  Buffers: shared hit=600
+  ->  Subquery Scan on with_prev  (cost=647.88..647.92 rows=1 width=354) (actual time=1.985..2.013 rows=11.00 loops=1)
+        Buffers: shared hit=600
+        ->  WindowAgg  (cost=647.88..647.91 rows=1 width=354) (actual time=1.984..2.008 rows=11.00 loops=1)
+              Window: w1 AS (ORDER BY o1.obs_month)
+              Storage: Memory  Maximum Storage: 17kB
+              Buffers: shared hit=600
+              ->  Sort  (cost=647.88..647.89 rows=1 width=222) (actual time=1.963..1.968 rows=11.00 loops=1)
+                    Sort Key: o1.obs_month
+                    Sort Method: quicksort  Memory: 25kB
+                    Buffers: shared hit=600
+                    ->  Nested Loop Left Join  (cost=28.16..647.87 rows=1 width=222) (actual time=1.373..1.941 rows=11.00 loops=1)
+                          Buffers: shared hit=600
+                          ->  Nested Loop Left Join  (cost=14.65..634.34 rows=1 width=158) (actual time=1.348..1.822 rows=11.00 loops=1)
+                                Buffers: shared hit=589
+                                ->  Nested Loop  (cost=1.15..620.80 rows=1 width=94) (actual time=1.298..1.654 rows=11.00 loops=1)
+                                      Buffers: shared hit=578
+                                      ->  Nested Loop  (cost=1.00..612.63 rows=1 width=66) (actual time=1.277..1.610 rows=11.00 loops=1)
+                                            Buffers: shared hit=566
+                                            ->  Nested Loop  (cost=0.85..604.45 rows=1 width=38) (actual time=1.254..1.563 rows=11.00 loops=1)
+                                                  Buffers: shared hit=554
+                                                  ->  Index Scan using price_observations_obs_date_market_id_series_id_priceflag_i_key on price_observations o2  (cost=0.42..553.59 rows=6 width=33) (actual time=0.743..1.262 rows=36.00 loops=1)
+                                                        Index Cond: ((market_id = '3669'::smallint) AND (series_id = '16'::smallint))
+                                                        Index Searches: 132
+                                                        Buffers: shared hit=510
+                                                  ->  Index Scan using idx_obs_series_flag_month_mkt on price_observations o1  (cost=0.43..8.47 rows=1 width=33) (actual time=0.005..0.005 rows=0.31 loops=36)
+                                                        Index Cond: ((series_id = '16'::smallint) AND (priceflag = o2.priceflag) AND (priceflag = ANY ('{actual}'::text[])) AND (obs_month = o2.obs_month) AND (obs_month >= (date_trunc('month'::text, ('2025-01-01'::date)::timestamp with time zone))::date) AND (obs_month <= (date_trunc('month'::text, ('2025-12-01'::date)::timestamp with time zone))::date) AND (market_id = '9129'::smallint))
+                                                        Filter: (is_test = o2.is_test)
+                                                        Index Searches: 11
+                                                        Buffers: shared hit=44
+                                            ->  Index Scan using markets_pkey on markets m1  (cost=0.15..8.17 rows=1 width=36) (actual time=0.003..0.003 rows=1.00 loops=11)
+                                                  Index Cond: (market_id = '9129'::smallint)
+                                                  Index Searches: 11
+                                                  Buffers: shared hit=12
+                                      ->  Index Scan using markets_pkey on markets m2  (cost=0.15..8.17 rows=1 width=36) (actual time=0.003..0.003 rows=1.00 loops=11)
+                                            Index Cond: (market_id = '3669'::smallint)
+                                            Index Searches: 11
+                                            Buffers: shared hit=12
+                                ->  Limit  (cost=13.51..13.52 rows=1 width=80) (actual time=0.014..0.014 rows=0.18 loops=11)
+                                      Buffers: shared hit=11
+                                      ->  Sort  (cost=13.51..13.52 rows=1 width=80) (actual time=0.013..0.013 rows=0.18 loops=11)
+                                            Sort Key: r.opened_at DESC, r.case_id DESC
+                                            Sort Method: quicksort  Memory: 25kB
+                                            Buffers: shared hit=11
+                                            ->  Seq Scan on review_cases r  (cost=0.00..13.50 rows=1 width=80) (actual time=0.005..0.005 rows=0.18 loops=11)
+                                                  Filter: (observation_id = o1.observation_id)
+                                                  Rows Removed by Filter: 2
+                                                  Buffers: shared hit=11
+                          ->  Limit  (cost=13.51..13.52 rows=1 width=80) (actual time=0.010..0.010 rows=0.00 loops=11)
+                                Buffers: shared hit=11
+                                ->  Sort  (cost=13.51..13.52 rows=1 width=80) (actual time=0.009..0.009 rows=0.00 loops=11)
+                                      Sort Key: r_1.opened_at DESC, r_1.case_id DESC
+                                      Sort Method: quicksort  Memory: 25kB
+                                      Buffers: shared hit=11
+                                      ->  Seq Scan on review_cases r_1  (cost=0.00..13.50 rows=1 width=80) (actual time=0.003..0.003 rows=0.00 loops=11)
+                                            Filter: (observation_id = o2.observation_id)
+                                            Rows Removed by Filter: 2
+                                            Buffers: shared hit=11
+Planning Time: 2.083 ms
+Execution Time: 2.379 ms
+
+VERIFIED: Both runs returned identical 11 rows.

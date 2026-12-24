@@ -1,0 +1,3 @@
+Import Batch ID  : 1
+Markets          : 327 loaded, 0 skipped, 0 rejected
+Price Observations: 66125 loaded, 0 skipped, 0 rejected

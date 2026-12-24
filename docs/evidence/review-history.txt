@@ -1,0 +1,4 @@
+|   case_id |   observation_id | obs_date   | market_name   | commodity_name   |   price | status   | priority   | decision   | resolved_by   | resolved_at                      |   audit_id | audited_at                       |
+|-----------|------------------|------------|---------------|------------------|---------|----------|------------|------------|---------------|----------------------------------|------------|----------------------------------|
+|         1 |            51788 | 2025-07-15 | Shahigubi     | Sugar            |     162 | resolved | normal     | Keep       | emp_reviewer  | 2026-12-24 01:23:50.713679+03:00 |          1 | 2026-12-24 01:23:50.713679+03:00 |
+|         2 |            54221 | 2025-10-15 | Shahigubi     | Sugar            |     170 | resolved | high       | Follow up  | reviewer_beta | 2026-12-24 01:24:19.072503+03:00 |          3 | 2026-12-24 01:24:19.072503+03:00 |

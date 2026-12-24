@@ -1,0 +1,15 @@
+PostgreSQL 19.0 | Python 3.12.16 | pytest 9.2.0
+collecting ... collected 10 items
+
+tests/test_group5_rule.py::test_group5_rule_real_2025_data PASSED        [ 10%]
+tests/test_group5_rule.py::test_group5_rule_synthetic_edge_cases PASSED  [ 20%]
+tests/test_import.py::test_null_optional_fields_preserved PASSED         [ 30%]
+tests/test_import.py::test_duplicate_and_invalid_rows_rejected PASSED    [ 40%]
+tests/test_import.py::test_second_import_preserves_observations_and_reviews PASSED [ 50%]
+tests/test_roles.py::test_analyst_cannot_write_review_cases PASSED       [ 60%]
+tests/test_roles.py::test_reviewer_cannot_modify_source_observations PASSED [ 70%]
+tests/test_roles.py::test_reviewer_cannot_modify_or_delete_audit_log PASSED [ 80%]
+tests/test_roles.py::test_reviewer_cannot_edit_audit_or_insert_resolved_case PASSED [ 90%]
+tests/test_workflow_concurrency.py::test_one_open_case_and_concurrent_resolution PASSED [100%]
+
+============================= 10 passed in 30.87s =============================
