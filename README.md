@@ -127,5 +127,4 @@ python -m tests.verify_restore
   * `tabulate` (CLI table formatting) — https://pypi.org/project/tabulate/
   * `pytest` (automated verification test runner) — https://docs.pytest.org/
 
-* OpenAI ChatGPT and Codex assisted with code, testing and report editing.
 
