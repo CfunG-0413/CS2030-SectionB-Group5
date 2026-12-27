@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import edu.sit.tutoring.ui.component.AvailabilityEditor?>
+<?import edu.sit.tutoring.ui.component.NotificationComponent?>
+<?import edu.sit.tutoring.ui.component.Sidebar?>
+<?import edu.sit.tutoring.ui.component.SubjectPicker?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.sit.tutoring.ui.controller.ProfileController">
+
+    <Sidebar fx:id="sidebar"/>
+
+    <VBox styleClass="screen-content" spacing="12.0">
+        <HBox.hgrow>
+            <Priority fx:constant="ALWAYS"/>
+        </HBox.hgrow>
+
+        <NotificationComponent fx:id="notification"/>
+
+        <ScrollPane styleClass="plain-scroll" fitToWidth="true">
+            <VBox.vgrow>
+                <Priority fx:constant="ALWAYS"/>
+            </VBox.vgrow>
+
+            <VBox styleClass="panel" spacing="8.0">
+                <Label styleClass="auth-title" text="My profile"/>
+                <Label fx:id="identityLabel" styleClass="auth-subtitle"/>
+
+                <Label styleClass="section-title" text="Contact details">
+                    <VBox.margin>
+                        <Insets top="12.0"/>
+                    </VBox.margin>
+                </Label>
+                <Label styleClass="field-label" text="Full name"/>
+                <TextField fx:id="fullNameField"/>
+                <Label styleClass="field-label" text="Email"/>
+                <TextField fx:id="emailField"/>
+                <Button styleClass="button-primary" text="Save details"
+                        onAction="#onSaveContact"/>
+
+                <VBox fx:id="studentPanel" spacing="8.0">
+                    <VBox.margin>
+                        <Insets top="16.0"/>
+                    </VBox.margin>
+                    <SubjectPicker fx:id="teachPicker"/>
+                    <SubjectPicker fx:id="learnPicker"/>
+                </VBox>
+
+                <VBox fx:id="mentorPanel" spacing="8.0">
+                    <VBox.margin>
+                        <Insets top="16.0"/>
+                    </VBox.margin>
+                    <SubjectPicker fx:id="mentorSubjectPicker"/>
+                    <AvailabilityEditor fx:id="availabilityEditor"/>
+                </VBox>
+
+            </VBox>
+        </ScrollPane>
+    </VBox>
+</HBox>

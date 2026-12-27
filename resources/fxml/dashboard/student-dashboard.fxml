@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import edu.sit.tutoring.ui.component.NotificationComponent?>
+<?import edu.sit.tutoring.ui.component.Sidebar?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.sit.tutoring.ui.controller.DashboardController">
+
+    <Sidebar fx:id="sidebar"/>
+
+    <VBox styleClass="screen-content" spacing="12.0">
+        <HBox.hgrow>
+            <Priority fx:constant="ALWAYS"/>
+        </HBox.hgrow>
+
+        <NotificationComponent fx:id="notification"/>
+
+        <VBox styleClass="panel" spacing="12.0">
+            <Label styleClass="auth-title" text="Student dashboard"/>
+            <Label fx:id="greetingLabel" styleClass="auth-subtitle" wrapText="true"/>
+            <FlowPane fx:id="cardsBox" hgap="12.0" vgap="12.0"/>
+        </VBox>
+    </VBox>
+</HBox>

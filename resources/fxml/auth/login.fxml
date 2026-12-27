@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="edu.sit.tutoring.ui.controller.LoginController">
+
+    <VBox styleClass="auth-card" spacing="8.0" maxWidth="380.0">
+        <Label styleClass="wordmark" text="SIT · Peer Tutoring"/>
+
+        <Label styleClass="field-label" text="Username">
+            <VBox.margin>
+                <Insets top="16.0"/>
+            </VBox.margin>
+        </Label>
+        <TextField fx:id="usernameField" promptText="e.g. s1234567"/>
+
+        <Label styleClass="field-label" text="Password"/>
+        <PasswordField fx:id="passwordField" promptText="Your password"/>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" visible="false"/>
+
+        <Button styleClass="button-primary" text="Sign in" maxWidth="Infinity"
+                defaultButton="true" onAction="#onSignIn"/>
+
+        <Button styleClass="link-button" text="Create an account" onAction="#onCreateAccount">
+            <VBox.margin>
+                <Insets top="8.0"/>
+            </VBox.margin>
+        </Button>
+
+        <Label styleClass="hint-label" wrapText="true"
+               text="Demo administrator login: Minas / Password123!"/>
+    </VBox>
+</StackPane>

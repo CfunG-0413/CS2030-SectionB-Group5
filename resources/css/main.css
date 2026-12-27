@@ -1,0 +1,332 @@
+/*
+ * Student Peer Tutoring — application stylesheet.
+ *
+ * EVERY colour in the application is declared here and referenced by token.
+ * No hex literal may appear in an FXML file or in Java (architecture rule 5).
+ *
+ * ============================== PROVISIONAL ==============================
+ * The seven tokens below are NOT approved institutional colours. The Nov 2025
+ * brand guide yielded only a DEPARTMENT palette, and four of the values used
+ * here also appear in it, so they may belong to one department and not to SIT
+ * as a whole. Status: P-01 / P-02 PENDING in docs/asset-inventory.md.
+ * When the institutional palette is confirmed at D18, only this block changes.
+ * ========================================================================
+ */
+
+.root {
+    /* --- tokens: provisional, see the banner above --- */
+    -sit-daintree: #02272F;    /* primary text, headers, sidebar */
+    -sit-orange: #FE5823;      /* the one primary action per screen, focus ring, errors */
+    -sit-halfbaked: #8AC4C7;   /* secondary accents, accepted status */
+    -sit-yellow: #EEBE41;      /* pending / warning status */
+    -sit-lightblue: #CFDFDC;   /* card borders, table stripes */
+    -sit-lightyellow: #EAE4D2; /* page background, empty states */
+    -sit-white: #FFFFFF;       /* surfaces */
+    -sit-grey-700: #4A5A5E;    /* secondary text, field labels */
+
+    -fx-font-family: "Poppins", "Segoe UI", sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -sit-daintree;
+}
+
+/* ---------- auth screens ---------- */
+
+.auth-card {
+    -fx-background-color: -sit-grey-700;
+    -fx-background-radius: 8;
+    -fx-padding: 32;
+}
+
+.wordmark {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sit-lightyellow;
+}
+
+.auth-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sit-daintree;
+}
+
+.auth-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: -sit-grey-700;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -sit-grey-700;
+}
+
+.hint-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -sit-grey-700;
+}
+
+.error-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -sit-orange;
+}
+
+/* ---------- controls ---------- */
+
+.text-field,
+.password-field,
+.combo-box {
+    -fx-background-color: -sit-white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-border-color: -sit-lightblue;
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: -sit-daintree;
+    -fx-prompt-text-fill: -sit-grey-700;
+}
+
+.text-field:focused,
+.password-field:focused,
+.combo-box:focused {
+    -fx-border-color: -sit-orange;
+}
+
+.button-primary {
+    -fx-background-color: -sit-orange;
+    -fx-background-radius: 6;
+    -fx-padding: 10 20 10 20;
+    -fx-text-fill: -sit-white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button-primary:hover {
+    -fx-background-color: derive(-sit-orange, -10%);
+}
+
+.button-primary:disabled {
+    -fx-opacity: 0.5;
+}
+
+.link-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-font-size: 12px;
+    -fx-text-fill: -sit-daintree;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+.link-button:hover {
+    -fx-text-fill: -sit-orange;
+}
+
+.button-secondary {
+    -fx-background-color: -sit-white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-border-color: -sit-lightblue;
+    -fx-padding: 8 16 8 16;
+    -fx-text-fill: -sit-daintree;
+    -fx-cursor: hand;
+}
+
+.button-secondary:hover {
+    -fx-border-color: -sit-halfbaked;
+}
+
+/* ---------- profile / availability ---------- */
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sit-daintree;
+}
+
+.slot-list {
+    -fx-background-color: -sit-white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-border-color: -sit-lightblue;
+}
+
+.slot-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: -sit-daintree;
+    -fx-padding: 6 10 6 10;
+}
+
+.slot-list .list-cell:filled:selected {
+    -fx-background-color: -sit-lightyellow;
+    -fx-text-fill: -sit-daintree;
+}
+
+/* ---------- shell: sidebar and content ---------- */
+
+.sidebar {
+    -fx-background-color: -sit-daintree;
+    -fx-min-width: 220;
+    -fx-pref-width: 220;
+    -fx-padding: 20 12 16 12;
+    -fx-spacing: 16;
+}
+
+.sidebar-wordmark {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sit-lightyellow;
+    -fx-padding: 0 0 0 8;
+}
+
+.sidebar-items {
+    -fx-spacing: 2;
+}
+
+.sidebar-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-border-width: 0 0 0 4;
+    -fx-border-color: transparent;
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: -sit-white;
+    -fx-cursor: hand;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: derive(-sit-daintree, 25%);
+}
+
+/* The 4 px orange bar that marks the screen you are already looking at (blueprint 5). */
+.sidebar-button-active {
+    -fx-border-color: -sit-orange;
+}
+
+.sidebar-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.screen-content {
+    -fx-background-color: -sit-lightyellow;
+    -fx-padding: 24;
+}
+
+.panel {
+    -fx-background-color: -sit-white;
+    -fx-background-radius: 8;
+    -fx-padding: 24;
+}
+
+/* ScrollPane adds a chrome-coloured viewport by default; the panel is the surface here. */
+.plain-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.plain-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---------- dashboard cards ---------- */
+
+.stat-card {
+    -fx-background-color: -sit-lightyellow;
+    -fx-background-radius: 6;
+    -fx-padding: 12 16 12 16;
+}
+
+.stat-value {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sit-daintree;
+}
+
+.stat-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -sit-daintree;
+}
+
+/* ---------- notification banner ---------- */
+
+.notification {
+    -fx-padding: 10 14 10 14;
+    -fx-background-radius: 6;
+}
+
+.notification-success {
+    -fx-background-color: -sit-halfbaked;
+}
+
+.notification-error {
+    -fx-background-color: -sit-orange;
+}
+
+.notification-message {
+    -fx-font-size: 12px;
+    -fx-text-fill: -sit-daintree;
+}
+
+.notification-error .notification-message {
+    -fx-text-fill: -sit-white;
+}
+
+.notification-dismiss {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-text-fill: -sit-daintree;
+    -fx-underline: true;
+    -fx-cursor: hand;
+}
+
+/* ---------- tables and tabs ---------- */
+
+.table-view {
+    -fx-background-color: -sit-white;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-width: 1;
+    -fx-border-color: -sit-lightblue;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: -sit-lightyellow;
+}
+
+.table-view .column-header .label {
+    -fx-font-size: 12px;
+    -fx-text-fill: -sit-daintree;
+}
+
+.table-row-cell {
+    -fx-background-color: -sit-white;
+    -fx-text-fill: -sit-daintree;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: derive(-sit-lightblue, 65%);
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -sit-lightblue;
+    -fx-text-fill: -sit-daintree;
+}
+
+.tab-pane > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab {
+    -fx-background-color: -sit-white;
+    -fx-padding: 6 16 6 16;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: -sit-lightyellow;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -sit-daintree;
+    -fx-font-size: 12px;
+}

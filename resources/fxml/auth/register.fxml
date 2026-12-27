@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="edu.sit.tutoring.ui.controller.RegisterController">
+
+    <VBox styleClass="auth-card" spacing="6.0" maxWidth="400.0">
+        <Label styleClass="wordmark" text="SIT · Peer Tutoring"/>
+        <Label styleClass="auth-title" text="Create an account"/>
+
+        <Label styleClass="field-label" text="Full name"/>
+        <TextField fx:id="fullNameField" promptText="Enter Your Full Name Please"/>
+
+        <Label styleClass="field-label" text="Email"/>
+        <TextField fx:id="emailField" promptText="name123@gmail.com/>
+
+        <Label styleClass="field-label" text="Username"/>
+        <TextField fx:id="usernameField" promptText="e.g. s1234567"/>
+
+        <Label styleClass="field-label" text="Password"/>
+        <PasswordField fx:id="passwordField" promptText="At least 8 characters"/>
+
+        <Label styleClass="field-label" text="Confirm password"/>
+        <PasswordField fx:id="confirmPasswordField" promptText="Repeat the password"/>
+
+        <Label styleClass="field-label" text="I am a"/>
+        <ComboBox fx:id="roleBox" maxWidth="Infinity" onAction="#onRoleChanged"/>
+
+        <!-- Student: the two fields Student's constructor needs. The service refuses a blank
+             programme and a year that is not a positive number. -->
+        <VBox fx:id="studentFields" spacing="6.0">
+            <Label styleClass="field-label" text="Programme"/>
+            <TextField fx:id="programField" promptText="e.g. BSc AI Engineerning"/>
+            <Label styleClass="field-label" text="Year of study"/>
+            <TextField fx:id="yearField" promptText="e.g 2"/>
+        </VBox>
+
+        <!-- Mentor: subjects are chosen from the catalogue on the profile screen (Day 8),
+             because they are subject codes and the catalogue is not on this form. -->
+        <VBox fx:id="mentorFields" spacing="6.0"/>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" visible="false"/>
+
+        <Button styleClass="button-primary" text="Create account" maxWidth="Infinity"
+                defaultButton="true" onAction="#onCreateAccount"/>
+
+        <Button styleClass="link-button" text="Back to sign in" onAction="#onBackToSignIn"/>
+    </VBox>
+</StackPane>

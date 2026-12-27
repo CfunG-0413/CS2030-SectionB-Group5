@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import edu.sit.tutoring.ui.component.NotificationComponent?>
+<?import edu.sit.tutoring.ui.component.Sidebar?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<HBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="edu.sit.tutoring.ui.controller.AdminDashboardController">
+
+    <Sidebar fx:id="sidebar"/>
+
+    <VBox styleClass="screen-content" spacing="12.0">
+        <HBox.hgrow>
+            <Priority fx:constant="ALWAYS"/>
+        </HBox.hgrow>
+
+        <NotificationComponent fx:id="notification"/>
+
+        <FlowPane fx:id="cardsBox" hgap="12.0" vgap="12.0"/>
+
+        <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+            <!-- Spaces tab -->
+            <Tab text="Spaces">
+                <HBox spacing="16.0">
+                    <padding>
+                        <Insets top="12.0"/>
+                    </padding>
+
+                    <VBox styleClass="panel" spacing="8.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="section-title" text="Study spaces"/>
+                        <TableView fx:id="spacesTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="spaceNameColumn" text="Name" prefWidth="150.0"/>
+                                <TableColumn fx:id="spaceLocationColumn" text="Location" prefWidth="150.0"/>
+                                <TableColumn fx:id="spaceCapacityColumn" text="Seats" prefWidth="60.0"/>
+                                <TableColumn fx:id="spaceTypeColumn" text="Type" prefWidth="120.0"/>
+                                <TableColumn fx:id="spaceActiveColumn" text="Status" prefWidth="80.0"/>
+                            </columns>
+                        </TableView>
+                        <HBox spacing="8.0">
+                            <Button styleClass="button-secondary" text="Deactivate"
+                                    onAction="#onDeactivateSpace"/>
+                            <Button styleClass="button-secondary" text="Reactivate"
+                                    onAction="#onReactivateSpace"/>
+                            <Button styleClass="button-secondary" text="Remove"
+                                    onAction="#onRemoveSpace"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox styleClass="panel" spacing="6.0" minWidth="280.0" maxWidth="320.0">
+                        <Label styleClass="section-title" text="Space details"/>
+                        <Label styleClass="field-label" text="Name"/>
+                        <TextField fx:id="spaceNameField" promptText="e.g. Huddle 2"/>
+                        <Label styleClass="field-label" text="Location"/>
+                        <TextField fx:id="spaceLocationField" promptText="e.g. Block A, level 3"/>
+                        <Label styleClass="field-label" text="Seats"/>
+                        <TextField fx:id="spaceCapacityField" promptText="e.g. 4"/>
+                        <Label styleClass="field-label" text="Type"/>
+                        <ComboBox fx:id="spaceTypeBox" maxWidth="Infinity"/>
+                        <Button styleClass="button-primary" text="Register space" maxWidth="Infinity"
+                                onAction="#onRegisterSpace">
+                            <VBox.margin>
+                                <Insets top="8.0"/>
+                            </VBox.margin>
+                        </Button>
+                        <Button styleClass="button-secondary" text="Save changes" maxWidth="Infinity"
+                                onAction="#onSaveSpace"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- Users tab -->
+            <Tab text="Users">
+                <VBox styleClass="panel" spacing="8.0">
+                    <padding>
+                        <Insets top="12.0"/>
+                    </padding>
+                    <Label styleClass="section-title" text="Accounts"/>
+                    <TableView fx:id="usersTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="userUsernameColumn" text="Username" prefWidth="130.0"/>
+                            <TableColumn fx:id="userNameColumn" text="Full name" prefWidth="180.0"/>
+                            <TableColumn fx:id="userRoleColumn" text="Role" prefWidth="120.0"/>
+                            <TableColumn fx:id="userEmailColumn" text="Email" prefWidth="220.0"/>
+                            <TableColumn fx:id="userActiveColumn" text="Status" prefWidth="80.0"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="8.0">
+                        <Button styleClass="button-secondary" text="Deactivate"
+                                onAction="#onDeactivateUser"/>
+                        <Button styleClass="button-secondary" text="Reactivate"
+                                onAction="#onReactivateUser"/>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- Subjects tab -->
+            <Tab text="Subjects">
+                <HBox spacing="16.0">
+                    <padding>
+                        <Insets top="12.0"/>
+                    </padding>
+
+                    <VBox styleClass="panel" spacing="8.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="section-title" text="Subject catalogue"/>
+                        <TableView fx:id="subjectsTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="subjectCodeColumn" text="Code" prefWidth="120.0"/>
+                                <TableColumn fx:id="subjectNameColumn" text="Name" prefWidth="300.0"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+
+                    <VBox styleClass="panel" spacing="6.0" minWidth="280.0" maxWidth="320.0">
+                        <Label styleClass="section-title" text="Add a subject"/>
+                        <Label styleClass="field-label" text="Code"/>
+                        <TextField fx:id="subjectCodeField" promptText="e.g. CS102"/>
+                        <Label styleClass="field-label" text="Name"/>
+                        <TextField fx:id="subjectNameField" promptText="e.g. Databases"/>
+                        <Button styleClass="button-primary" text="Add to catalogue"
+                                maxWidth="Infinity" onAction="#onAddSubject">
+                            <VBox.margin>
+                                <Insets top="8.0"/>
+                            </VBox.margin>
+                        </Button>
+
+                        <Label styleClass="section-title" text="Rename the selected subject">
+                            <VBox.margin>
+                                <Insets top="16.0"/>
+                            </VBox.margin>
+                        </Label>
+                        <TextField fx:id="subjectRenameField" promptText="New name"/>
+                        <Button styleClass="button-secondary" text="Rename" maxWidth="Infinity"
+                                onAction="#onRenameSubject"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+            <!-- All reservations: read-only oversight of every booking (FR-27). -->
+            <Tab text="All reservations">
+                <VBox styleClass="panel" spacing="8.0">
+                    <padding>
+                        <Insets top="12.0"/>
+                    </padding>
+                    <Label styleClass="section-title" text="Every booking"/>
+                    <TableView fx:id="reservationsTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="reservationSpaceColumn" text="Space" prefWidth="150.0"/>
+                            <TableColumn fx:id="reservationUserColumn" text="Booked by" prefWidth="150.0"/>
+                            <TableColumn fx:id="reservationRequestColumn" text="Request" prefWidth="150.0"/>
+                            <TableColumn fx:id="reservationDateColumn" text="Date" prefWidth="100.0"/>
+                            <TableColumn fx:id="reservationWindowColumn" text="Time" prefWidth="110.0"/>
+                            <TableColumn fx:id="reservationStatusColumn" text="Status" prefWidth="90.0"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Space windows tab: the weekly opening hours a booking is checked against. -->
+            <Tab text="Space windows">
+                <HBox spacing="16.0">
+                    <padding>
+                        <Insets top="12.0"/>
+                    </padding>
+
+                    <VBox styleClass="panel" spacing="8.0" HBox.hgrow="ALWAYS">
+                        <Label styleClass="section-title" text="Open windows"/>
+                        <Label styleClass="field-label" text="Space"/>
+                        <ComboBox fx:id="slotSpaceBox" maxWidth="Infinity"
+                                  onAction="#onSlotSpaceChanged"/>
+                        <ListView fx:id="slotList" styleClass="slot-list" VBox.vgrow="ALWAYS"/>
+                        <Button styleClass="button-secondary" text="Remove selected window"
+                                onAction="#onRemoveSpaceSlot"/>
+                    </VBox>
+
+                    <VBox styleClass="panel" spacing="6.0" minWidth="280.0" maxWidth="320.0">
+                        <Label styleClass="section-title" text="Add one window"/>
+                        <Label styleClass="field-label" text="Day"/>
+                        <ComboBox fx:id="slotDayBox" maxWidth="Infinity"/>
+                        <Label styleClass="field-label" text="From (HH:mm)"/>
+                        <TextField fx:id="slotStartField" promptText="09:00"/>
+                        <Label styleClass="field-label" text="To (HH:mm)"/>
+                        <TextField fx:id="slotEndField" promptText="17:00"/>
+                        <Button styleClass="button-secondary" text="Add window"
+                                maxWidth="Infinity" onAction="#onAddSpaceSlot">
+                            <VBox.margin>
+                                <Insets top="8.0"/>
+                            </VBox.margin>
+                        </Button>
+
+                        <Label styleClass="section-title" text="Open the weekdays in a range">
+                            <VBox.margin>
+                                <Insets top="16.0"/>
+                            </VBox.margin>
+                        </Label>
+                        <Label styleClass="field-label" text="First date"/>
+                        <DatePicker fx:id="bulkFromPicker" maxWidth="Infinity"/>
+                        <Label styleClass="field-label" text="Last date"/>
+                        <DatePicker fx:id="bulkToPicker" maxWidth="Infinity"/>
+                        <Label styleClass="field-label" text="From (HH:mm)"/>
+                        <TextField fx:id="bulkStartField" promptText="09:00"/>
+                        <Label styleClass="field-label" text="To (HH:mm)"/>
+                        <TextField fx:id="bulkEndField" promptText="17:00"/>
+                        <Button styleClass="button-primary" text="Add weekdays"
+                                maxWidth="Infinity" onAction="#onBulkAddSlots">
+                            <VBox.margin>
+                                <Insets top="8.0"/>
+                            </VBox.margin>
+                        </Button>
+                    </VBox>
+                </HBox>
+            </Tab>
+        </TabPane>
+    </VBox>
+</HBox>
