@@ -1,0 +1,24 @@
+Coverage Report | admin1=Afar | flags=['actual']
+|   market_id | market_name    | admin1   | admin2   |   qualifying_months |   actual_months |   aggregate_months |   actual_agg_months |
+|-------------|----------------|----------|----------|---------------------|-----------------|--------------------|---------------------|
+|         511 | Abaala         | Afar     | ZONE2    |                  11 |              11 |                  0 |                   0 |
+|        1831 | Asayta         | Afar     | ZONE1    |                  11 |              11 |                  0 |                   0 |
+|        3666 | Awash arba     | Afar     | ZONE3    |                  11 |              11 |                  0 |                   0 |
+|        3672 | Chifra         | Afar     | ZONE1    |                  11 |              11 |                  0 |                   0 |
+|        3669 | Dalifagi       | Afar     | ZONE5    |                  11 |              11 |                  0 |                   0 |
+|        3647 | Gubiya/yalo    | Afar     | ZONE4    |                  11 |              11 |                  0 |                   0 |
+|        9129 | Shahigubi      | Afar     | ZONE2    |                  11 |              11 |                  0 |                   0 |
+|        6706 | Werer          | Afar     | ZONE3    |                  11 |              11 |                  0 |                   0 |
+|        9130 | Adequa/Dallol  | Afar     | ZONE2    |                   0 |               0 |                  0 |                   0 |
+|        9693 | Amibara        | Afar     | ZONE3    |                   0 |               0 |                  0 |                   0 |
+|        9131 | Asayita Centre | Afar     | ZONE1    |                   0 |               0 |                  0 |                   0 |
+|        9128 | Atiklet sefira | Afar     | ZONE1    |                   0 |               0 |                  0 |                   0 |
+|        9692 | Awash 7        | Afar     | ZONE3    |                   0 |               0 |                  0 |                   0 |
+|        9369 | Berhale        | Afar     | ZONE2    |                   0 |               0 |                  0 |                   0 |
+|       10100 | Chercher       | Afar     | ZONE4    |                   0 |               0 |                  0 |                   0 |
+|        9694 | Dichoto        | Afar     | ZONE1    |                   0 |               0 |                  0 |                   0 |
+|        9695 | Dubti          | Afar     | ZONE1    |                   0 |               0 |                  0 |                   0 |
+|        9696 | Gewane         | Afar     | ZONE3    |                   0 |               0 |                  0 |                   0 |
+|        9126 | Gulet sefer    | Afar     | ZONE1    |                   0 |               0 |                  0 |                   0 |
+|        9697 | Mile           | Afar     | ZONE1    |                   0 |               0 |                  0 |                   0 |
+|        9127 | Tela sefer     | Afar     | ZONE1    |                   0 |               0 |                  0 |                   0 |
