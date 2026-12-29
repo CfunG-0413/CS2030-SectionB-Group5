@@ -1,0 +1,5 @@
+Changes to Review | threshold >= 10.0% | flags=['actual']
+|   observation_id | market_name   | prev_month   | curr_month   |   prev_price |   curr_price |   abs_change |   pct_change |
+|------------------|---------------|--------------|--------------|--------------|--------------|--------------|--------------|
+|            48788 | Shahigubi     | 2025-02-01   | 2025-03-01   |          130 |          150 |           20 |        15.38 |
+|            55593 | Shahigubi     | 2025-11-01   | 2025-12-01   |          180 |          130 |          -50 |       -27.78 |
