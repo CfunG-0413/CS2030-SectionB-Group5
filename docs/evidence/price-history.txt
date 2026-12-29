@@ -1,0 +1,15 @@
+Price History | series_id=16 | market_id=9129 | flags=['actual']
+| obs_month   |   observation_id |   market_id | market_name   | commodity_name   | unit    | pricetype   | currency   | priceflag   |   price |   case_id | case_status   | case_decision   |
+|-------------|------------------|-------------|---------------|------------------|---------|-------------|------------|-------------|---------|-----------|---------------|-----------------|
+| 2025-01-01  |            47200 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     130 |   MISSING | MISSING       | MISSING         |
+| 2025-02-01  |            48015 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     130 |   MISSING | MISSING       | MISSING         |
+| 2025-03-01  |            48788 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     150 |   MISSING | MISSING       | MISSING         |
+| 2025-04-01  |          MISSING |     MISSING | MISSING       | MISSING          | MISSING | MISSING     | MISSING    | MISSING     | MISSING |   MISSING | MISSING       | MISSING         |
+| 2025-05-01  |            50077 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     150 |   MISSING | MISSING       | MISSING         |
+| 2025-06-01  |            50947 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     160 |   MISSING | MISSING       | MISSING         |
+| 2025-07-01  |            51788 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     162 |         1 | resolved      | Keep            |
+| 2025-08-01  |            52556 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     160 |   MISSING | MISSING       | MISSING         |
+| 2025-09-01  |            53465 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     160 |   MISSING | MISSING       | MISSING         |
+| 2025-10-01  |            54221 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     170 |         2 | resolved      | Follow up       |
+| 2025-11-01  |            54903 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     180 |   MISSING | MISSING       | MISSING         |
+| 2025-12-01  |            55593 |        9129 | Shahigubi     | Sugar            | KG      | Retail      | ETB        | actual      |     130 |   MISSING | MISSING       | MISSING         |
