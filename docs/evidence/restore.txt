@@ -1,0 +1,3 @@
+Source DB counts : {'markets': 327, 'commodities': 96, 'price_series': 119, 'import_batches': 3, 'price_observations': 66125, 'review_cases': 2, 'review_audit_log': 2}
+Restore DB counts: {'markets': 327, 'commodities': 96, 'price_series': 119, 'import_batches': 3, 'price_observations': 66125, 'review_cases': 2, 'review_audit_log': 2}
+VERIFIED: All 7 table counts and 2 review history rows match identically.
